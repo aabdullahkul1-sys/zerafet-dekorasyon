@@ -35,12 +35,12 @@ function Home() {
       <section className="grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
         <div className="order-2 flex flex-col justify-between gap-10 px-5 py-10 sm:px-8 lg:order-1 lg:px-12 lg:py-14">
           <div>
-            <p className="text-xs tracking-widest text-brass uppercase">Özel ölçü duvar sistemleri</p>
+            <p className="text-xs tracking-widest text-brass uppercase">Habipler, Sultangazi</p>
             <h1 className="mt-4 max-w-xl font-display text-4xl text-ink sm:text-6xl">
-              Özel ölçü TV duvarları.
+              Ayna dükkânı ve televizyon ünitesi.
             </h1>
             <p className="mt-5 max-w-md text-stone">
-              Lambri, mermer görünümlü panel, çubuk LED, ışıklı vitrin ve şömineli konsol. Üretim atölyede tamamlanır, montaj yerinde yapılır.
+              LED’li ayna, TV duvarı, lambri ve dresuar. Ölçü yerinde alınır, üretim atölyede tamamlanır, montaj evde yapılır.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -108,6 +108,20 @@ function Home() {
             })}
           </div>
         </div>
+      </section>
+
+
+      <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+        <p className="text-xs tracking-widest text-brass uppercase">Panel renkleri</p>
+        <h2 className="mt-3 font-display text-4xl text-ink">Dokuz standart renk</h2>
+        <p className="mt-4 max-w-xl text-stone">
+          Flüt ve düz panelde kullanılan kartela. Andezit, kaya gri, su yeşili, Anadolu cevizi, teak, çöl kumu, ıslak kum, Sahra krem ve beyaz.
+        </p>
+        <img
+          src="/works/renk-kartela.jpg"
+          alt="Panel renk kartelası: Andezit, kaya gri, su yeşili, Anadolu cevizi, teak, çöl kumu, ıslak kum, Sahra krem ve beyaz"
+          className="mt-8 w-full max-w-3xl border border-line"
+        />
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">

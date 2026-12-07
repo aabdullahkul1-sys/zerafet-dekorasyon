@@ -35,6 +35,91 @@ export const filters: { id: Tag | "tumu"; label: string }[] = [
 
 export const projects: Project[] = [
   {
+    slug: "isikli-kemer-cita",
+    title: "Işıklı kemer ve çıtalar",
+    excerpt: "Kemer ayna, iki daire ve arkadan aydınlatmalı dikey çıtalar. Altta asma dresuar.",
+    image: "/works/isikli-kemer-cita.jpg",
+    alt: "LED konturlu kemer ayna, iki yuvarlak ayna, beyaz asma dresuar ve ışıklı dikey çıtalar",
+    tags: ["ayna", "lambri"],
+    room: "Antre",
+    story:
+      "Antre duvarı bir ayna kompozisyonu. Solda boydan kemer, üstte iki daire, ışık kontur boyunca iniyor. Sağdaki çıtalar duvardan kopuk ve arkadan aydınlatılıyor. Dresuar iki çekmeceli ve asma.",
+    specs: [
+      { label: "Ayna", value: "Kemer ve iki daire" },
+      { label: "Işık", value: "Kontur ve çıta arkası" },
+      { label: "Dresuar", value: "Asma, iki çekmece" },
+      { label: "Yan", value: "Dikey çıta" },
+    ],
+  },
+  {
+    slug: "halka-ayna-konsol",
+    title: "Halka ayna, asma konsol",
+    excerpt: "Yuvarlak LED ayna, tek çekmeceli konsol ve boydan flüt panel.",
+    image: "/works/halka-ayna-konsol.jpg",
+    alt: "Halka LED ışıklı yuvarlak ayna, bej asma konsol ve flütlü duvar paneli",
+    tags: ["ayna", "lambri"],
+    room: "Antre",
+    story:
+      "Ayna kendi ışığını taşıyor. Halka LED yüzü çevreliyor, konsol tek çekmece ve asma. Sağda boydan flüt panel kapı kotuna kadar iniyor.",
+    specs: [
+      { label: "Ayna", value: "Yuvarlak, halka LED" },
+      { label: "Konsol", value: "Asma, tek çekmece" },
+      { label: "Panel", value: "Boydan flüt" },
+      { label: "Yer", value: "Kapı yanı" },
+    ],
+  },
+  {
+    slug: "siyah-organik-ayna",
+    title: "Siyah flüt, organik ayna",
+    excerpt: "Koyu flüt panelin içinde kenarı serbest, konturu ışıklı ayna.",
+    image: "/works/siyah-organik-ayna.jpg",
+    alt: "Siyah flütlü duvarda LED konturlu organik form ayna ve asma raf",
+    tags: ["ayna", "lambri"],
+    room: "Antre",
+    story:
+      "Koridor duvarı siyah flütle kaplı. Ayna düz bir dikdörtgen değil; kenar serbest bırakıldı ve kontur sıcak LED ile çizildi. Altında dar asma raf var.",
+    specs: [
+      { label: "Duvar", value: "Siyah flüt" },
+      { label: "Ayna", value: "Organik form" },
+      { label: "Işık", value: "Kontur LED" },
+      { label: "Raf", value: "Asma" },
+    ],
+  },
+  {
+    slug: "krem-yuzer-konsol",
+    title: "Krem duvar, yüzer konsol",
+    excerpt: "İki yanda krem flüt ve dikey ışık. Ortada TV, altta ışıklı asma konsol.",
+    image: "/works/krem-yuzer-konsol.jpg",
+    alt: "Krem flütlü TV duvarı, dikey LED çizgileri ve alttan aydınlatmalı yüzer konsol",
+    tags: ["lambri"],
+    room: "Salon",
+    story:
+      "Duvar baştan sona krem. Flüt kanatların içinde dikey ışık iniyor. Televizyon orta panelde, konsol duvardan kopuk ve altı aydınlık.",
+    specs: [
+      { label: "Duvar", value: "Krem flüt" },
+      { label: "Işık", value: "Dikey LED" },
+      { label: "Konsol", value: "Yüzer, alttan ışık" },
+      { label: "Panel", value: "Düz krem" },
+    ],
+  },
+  {
+    slug: "mese-isikli-raf",
+    title: "Meşe duvar, ışıklı raf",
+    excerpt: "Tam duvar meşe flüt, sağda aydınlatmalı raflar ve beyaz asma konsol.",
+    image: "/works/mese-isikli-raf.jpg",
+    alt: "Meşe flütlü TV duvarı, ışıklı niş raflar ve beyaz asma konsol",
+    tags: ["ahsap", "lambri", "vitrin"],
+    room: "Salon",
+    story:
+      "Duvarın tamamı meşe flüt. Televizyon askı koluyla panele bağlanıyor. Sağda beş gözlü niş içeriden aydınlatılıyor. Konsol beyaz, üç gözlü ve asma.",
+    specs: [
+      { label: "Duvar", value: "Meşe flüt, tam boy" },
+      { label: "TV", value: "Askı kolu" },
+      { label: "Raf", value: "Beş göz, ışıklı" },
+      { label: "Konsol", value: "Beyaz, asma" },
+    ],
+  },
+  {
     slug: "mese-dikey-isik",
     title: "Meşe flüt, dikey ışık",
     excerpt: "İki yanda meşe flüt, arada gri zemin ve arkadan aydınlatmalı TV nişi.",
@@ -905,7 +990,7 @@ export function linksForProject(tags: Tag[]) {
   return tagLinks.filter((item) => tags.includes(item.tag));
 }
 
-const updated = "2026-11-24";
+const updated = "2026-12-07";
 
 export function sitemapEntries() {
   const pages: { path: string; priority: string; image?: string; caption?: string }[] = [
