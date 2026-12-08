@@ -37,10 +37,10 @@ function Home() {
           <div>
             <p className="text-xs tracking-widest text-brass uppercase">Zerafet İç Dekorasyon</p>
             <h1 className="mt-4 max-w-xl font-display text-4xl text-ink sm:text-6xl">
-              Ayna dükkânı.
+              Ayna dükkânı ve TV ünitesi.
             </h1>
             <p className="mt-5 max-w-md text-stone">
-              İstanbul, Sultangazi, Habipler, 2723. Sokak No: 27/A. Televizyon ünitesi ölçüye göre üretilir.
+              LED’li ayna, TV duvarı, lambri ve dresuar. Ölçü yerinde alınır, üretim atölyede biter, montaj evde yapılır.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -191,7 +191,7 @@ function Home() {
         <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
           <h2 className="font-display text-4xl text-ink">İstanbul</h2>
           <p className="mt-4 max-w-2xl text-stone">
-            Ayna dükkânı Habipler’dedir. Televizyon ünite modelleri ölçüye göre yapılır. Emlak sunumunda montaj işlemleri de bu atölyeden çıkar.
+            Duvar ve ayna uygulamaları ilçelerde yerinde yapılır. TV ünitesi de aynı atölyeden çıkar.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/istanbul" className="border border-line px-5 py-3 text-sm text-ink">

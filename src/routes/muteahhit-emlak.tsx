@@ -5,9 +5,9 @@ import { PageIntro } from "@/components/site/shell";
 import { contact, site, whatsappHref } from "@/lib/site";
 
 const items = [
-  { title: "Televizyon ünite modelleri", text: "TV duvarı hazır katalogdan seçilmez. Ekran ve duvar ölçüsüne göre üretilir." },
+  { title: "Televizyon ünite modelleri", text: "TV duvarı ekranın ve duvarın ölçüsüne göre üretilir. Ayna ve dresuar aynı işin içinde çözülür." },
   { title: "Site teslimi", text: "Tekrarlayan dairelerde ölçü bir kez netleşir. Kaplama ve ışık daireler arasında şaşmaz." },
-  { title: "Emlak sunumu", text: "İlan ve gezdirme için duvar bitmiş görünür. Emlak sunum alanında montaj işlemleri de yapılır. Boş niş ve açık kablo bırakılmaz." },
+  { title: "Emlak sunumu", text: "İlan ve gezdirme için duvar bitmiş görünür. Montaj da bu işe dahildir. Boş niş ve açık kablo bırakılmaz." },
   { title: "Teklif", text: "Daire sayısı, ekran ölçüsü ve kaplama belli olmadan toplu fiyat yazılmaz." },
 ];
 
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/muteahhit-emlak")({
       path: "/muteahhit-emlak",
       title: "Ayna dükkânı",
       description:
-        "Ayna dükkânı. Televizyon ünite modelleri ölçüye göre üretilir. Emlak sunumunda montaj işlemleri de yapılır.",
+        "TV ünitesi modelleri, duvar kaplama ve ayna. Emlak sunumunda montaj da yapılır.",
     }),
   component: TradePage,
 });
@@ -40,7 +40,7 @@ function TradePage() {
       <PageIntro
         kicker="Proje işleri"
         title="Ayna dükkânı."
-        text="Televizyon ünite modelleri ölçüye göre üretilir. Emlak sunumunda montaj işlemleri de yapılır. Keşif İstanbul’da, adreste yapılır. Toplu fiyat, daire sayısı ve ölçü netleşmeden yazılmaz."
+        text="TV ünitesi, duvar kaplama ve ayna, satışa çıkan daire ve site teslimi için üretilir. Emlak sunumunda montaj da yapılır. Keşif adreste yapılır. Toplu fiyat, daire sayısı ve ölçü netleşmeden yazılmaz."
         crumbs={[{ label: "Ana sayfa", to: "/" }, { label: "Ayna dükkânı" }]}
       />
       <ul className="mx-auto grid max-w-6xl gap-6 px-5 py-14 sm:grid-cols-2">

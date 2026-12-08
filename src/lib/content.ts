@@ -847,7 +847,7 @@ export const faq = [
   },
   {
     q: "Emlak sunumunda montaj da yapıyor musunuz?",
-    a: "Evet. Televizyon ünite modelleri ölçüye göre hazırlanır. Emlak sunumunda montaj işlemleri de yapılır. Daire sayısı ve ölçü netleşince teklif verilir.",
+    a: "Evet. TV ünitesini ölçüye göre üretir, emlak sunumunda montajını da yaparız. Daire sayısı ve ölçü netleşince teklif verilir.",
   },
   {
     q: "Duvar dekorasyonu hazır ürün mü?",

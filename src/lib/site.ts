@@ -1,9 +1,9 @@
 export const site = {
   name: "Zerafet İç Dekorasyon",
   shortName: "Zerafet",
-  tagline: "Ayna dükkânı ve televizyon ünitesi",
+  tagline: "Ayna dükkânı ve TV ünitesi",
   description:
-    "Sultangazi Habipler’de ayna dükkânı ve özel ölçü televizyon ünitesi. LED’li ayna ve TV duvarı. 180×80 cm ayna 3.500 TL’den başlar.",
+    "Sultangazi Habipler’de ayna dükkânı ve TV ünitesi. LED’li ayna ve TV duvarı. 180×80 cm ayna 3.500 TL’den başlar.",
   url: "https://www.zerafetdekorasyon.com",
   locale: "tr-TR",
 } as const;
