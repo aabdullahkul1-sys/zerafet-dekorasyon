@@ -203,6 +203,9 @@ function Home() {
             <Link to="/ayna-dekorasyonu" className="border border-line px-5 py-3 text-sm text-ink">
               Ayna dekorasyonu
             </Link>
+            <Link to="/montaj" className="border border-line px-5 py-3 text-sm text-ink">
+              Montaj işlemleri
+            </Link>
           </div>
         </div>
       </section>

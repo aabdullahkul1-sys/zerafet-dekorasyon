@@ -994,6 +994,7 @@ export function sitemapEntries() {
     { path: "/istanbul", priority: "0.9" },
     { path: "/duvar-dekorasyonu", priority: "0.9" },
     { path: "/ayna-dekorasyonu", priority: "0.9" },
+    { path: "/montaj", priority: "0.8" },
     { path: "/hizmetler", priority: "0.9" },
     { path: "/projeler", priority: "0.9" },
     { path: "/atolye", priority: "0.7" },

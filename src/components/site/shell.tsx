@@ -133,6 +133,11 @@ export function SiteFooter() {
                 Ayna dekorasyonu
               </Link>
             </li>
+            <li>
+              <Link to="/montaj" className="text-paper">
+                Montaj işlemleri
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
@@ -205,7 +210,7 @@ export function NotFoundPage() {
 export function Crumbs({
   items,
 }: {
-  items: { label: string; to?: "/" | "/projeler" | "/hizmetler" | "/atolye" | "/iletisim" | "/istanbul" | "/duvar-dekorasyonu" | "/ayna-dekorasyonu" | "/muteahhit-emlak" }[];
+  items: { label: string; to?: "/" | "/projeler" | "/hizmetler" | "/atolye" | "/iletisim" | "/istanbul" | "/duvar-dekorasyonu" | "/ayna-dekorasyonu" | "/montaj" }[];
 }) {
   return (
     <nav aria-label="Sayfa yolu">
@@ -236,7 +241,7 @@ export function PageIntro({
   kicker: string;
   title: string;
   text: string;
-  crumbs?: { label: string; to?: "/" | "/projeler" | "/hizmetler" | "/atolye" | "/iletisim" | "/istanbul" | "/duvar-dekorasyonu" | "/ayna-dekorasyonu" | "/muteahhit-emlak" }[];
+  crumbs?: { label: string; to?: "/" | "/projeler" | "/hizmetler" | "/atolye" | "/iletisim" | "/istanbul" | "/duvar-dekorasyonu" | "/ayna-dekorasyonu" | "/montaj" }[];
 }) {
   return (
     <header className="border-b border-line">
