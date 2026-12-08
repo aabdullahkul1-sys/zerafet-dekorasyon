@@ -32,7 +32,7 @@ export function SiteHeader() {
           <span className="h-8 w-px bg-brass" aria-hidden="true" />
           <span className="leading-tight">
             <span className="block font-display text-xl text-ink">Zerafet</span>
-            <span className="block text-xs tracking-widest text-stone uppercase">Dekorasyon</span>
+            <span className="block text-xs tracking-widest text-stone uppercase">İç dekorasyon</span>
           </span>
         </Link>
         <nav className="hidden items-center gap-7 md:flex" aria-label="Ana menü">
@@ -105,7 +105,7 @@ export function SiteFooter() {
     <footer className="border-t border-line bg-ink text-paper">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-display text-3xl">Zerafet Dekorasyon</p>
+          <p className="font-display text-3xl">{site.name}</p>
           <p className="mt-3 max-w-sm text-sm text-panel">{site.tagline}. Ölçüye göre üretilir, yerinde monte edilir.</p>
         </div>
         <div>
@@ -135,7 +135,7 @@ export function SiteFooter() {
             </li>
             <li>
               <Link to="/muteahhit-emlak" className="text-paper">
-                Müteahhit ve emlak
+                Ayna dükkânı
               </Link>
             </li>
           </ul>

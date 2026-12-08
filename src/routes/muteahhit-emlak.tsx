@@ -5,9 +5,9 @@ import { PageIntro } from "@/components/site/shell";
 import { contact, site, whatsappHref } from "@/lib/site";
 
 const items = [
-  { title: "Örnek daire", text: "Satış ofisinin göstereceği dairede TV duvarı, ayna ve dresuar aynı dilde çözülür." },
+  { title: "Televizyon ünite modelleri", text: "TV duvarı hazır katalogdan seçilmez. Ekran ve duvar ölçüsüne göre üretilir." },
   { title: "Site teslimi", text: "Tekrarlayan dairelerde ölçü bir kez netleşir. Kaplama ve ışık daireler arasında şaşmaz." },
-  { title: "Emlak sunumu", text: "İlan ve gezdirme için duvar bitmiş görünür. Boş niş ve açık kablo bırakılmaz." },
+  { title: "Emlak sunumu", text: "İlan ve gezdirme için duvar bitmiş görünür. Emlak sunum alanında montaj işlemleri de yapılır. Boş niş ve açık kablo bırakılmaz." },
   { title: "Teklif", text: "Daire sayısı, ekran ölçüsü ve kaplama belli olmadan toplu fiyat yazılmaz." },
 ];
 
@@ -15,9 +15,9 @@ export const Route = createFileRoute("/muteahhit-emlak")({
   head: () =>
     pageHead({
       path: "/muteahhit-emlak",
-      title: "Müteahhit ve emlak ofisleri",
+      title: "Ayna dükkânı",
       description:
-        "İstanbul’da müteahhit ve emlak ofisleri için örnek daire, site teslimi ve ayna dekorasyonu. TV duvarı ölçüye göre üretilir.",
+        "Ayna dükkânı. Televizyon ünite modelleri ölçüye göre üretilir. Emlak sunumunda montaj işlemleri de yapılır.",
     }),
   component: TradePage,
 });
@@ -25,23 +25,23 @@ export const Route = createFileRoute("/muteahhit-emlak")({
 function TradePage() {
   return (
     <main id="icerik">
-      <JsonLd data={breadcrumbJson([{ name: "Ana sayfa", path: "/" }, { name: "Müteahhit ve emlak", path: "/muteahhit-emlak" }])} />
+      <JsonLd data={breadcrumbJson([{ name: "Ana sayfa", path: "/" }, { name: "Ayna dükkânı", path: "/muteahhit-emlak" }])} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "Service",
-          name: "Müteahhit ve emlak ofisleri için duvar uygulaması",
+          name: "Ayna dükkânı",
           areaServed: { "@type": "City", name: "İstanbul" },
           provider: { "@type": "Organization", name: site.name, telephone: contact.phoneTel, url: site.url },
           url: `${site.url}/muteahhit-emlak`,
-          audience: { "@type": "BusinessAudience", name: "Müteahhit ve emlak ofisleri" },
+          audience: { "@type": "BusinessAudience", name: "Ayna dükkânı" },
         }}
       />
       <PageIntro
         kicker="Proje işleri"
-        title="Müteahhit ve emlak ofisleri."
-        text="Örnek daire, yeni site ve satışa çıkan konut için TV duvarı, duvar dekorasyonu ve ayna dekorasyonu. Keşif İstanbul’da şantiyede ya da dairede yapılır. Toplu fiyat, daire sayısı ve ölçü netleşmeden yazılmaz."
-        crumbs={[{ label: "Ana sayfa", to: "/" }, { label: "Müteahhit ve emlak" }]}
+        title="Ayna dükkânı."
+        text="Televizyon ünite modelleri ölçüye göre üretilir. Emlak sunumunda montaj işlemleri de yapılır. Keşif İstanbul’da, adreste yapılır. Toplu fiyat, daire sayısı ve ölçü netleşmeden yazılmaz."
+        crumbs={[{ label: "Ana sayfa", to: "/" }, { label: "Ayna dükkânı" }]}
       />
       <ul className="mx-auto grid max-w-6xl gap-6 px-5 py-14 sm:grid-cols-2">
         {items.map((item) => (

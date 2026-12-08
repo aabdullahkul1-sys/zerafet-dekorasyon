@@ -1,5 +1,5 @@
 export const site = {
-  name: "Zerafet Dekorasyon",
+  name: "Zerafet İç Dekorasyon",
   shortName: "Zerafet",
   tagline: "Ayna dükkânı ve televizyon ünitesi",
   description:

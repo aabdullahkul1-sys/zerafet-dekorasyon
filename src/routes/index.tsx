@@ -35,12 +35,12 @@ function Home() {
       <section className="grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
         <div className="order-2 flex flex-col justify-between gap-10 px-5 py-10 sm:px-8 lg:order-1 lg:px-12 lg:py-14">
           <div>
-            <p className="text-xs tracking-widest text-brass uppercase">Habipler, Sultangazi</p>
+            <p className="text-xs tracking-widest text-brass uppercase">Zerafet İç Dekorasyon</p>
             <h1 className="mt-4 max-w-xl font-display text-4xl text-ink sm:text-6xl">
-              Ayna dükkânı ve televizyon ünitesi.
+              Ayna dükkânı.
             </h1>
             <p className="mt-5 max-w-md text-stone">
-              LED’li ayna, TV duvarı, lambri ve dresuar. Ölçü yerinde alınır, üretim atölyede tamamlanır, montaj evde yapılır.
+              İstanbul, Sultangazi, Habipler, 2723. Sokak No: 27/A. Televizyon ünitesi ölçüye göre üretilir.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -191,7 +191,7 @@ function Home() {
         <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
           <h2 className="font-display text-4xl text-ink">İstanbul</h2>
           <p className="mt-4 max-w-2xl text-stone">
-            Duvar dekorasyonu ve ayna dekorasyonu ilçelerde yerinde uygulanır. Müteahhit ve emlak ofisleri için örnek daire işi de aynı atölyeden çıkar.
+            Ayna dükkânı Habipler’dedir. Televizyon ünite modelleri ölçüye göre yapılır. Emlak sunumunda montaj işlemleri de bu atölyeden çıkar.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/istanbul" className="border border-line px-5 py-3 text-sm text-ink">
@@ -204,7 +204,7 @@ function Home() {
               Ayna dekorasyonu
             </Link>
             <Link to="/muteahhit-emlak" className="border border-line px-5 py-3 text-sm text-ink">
-              Müteahhit ve emlak
+              Ayna dükkânı
             </Link>
           </div>
         </div>
