@@ -962,7 +962,7 @@ export const serviceSeo: Record<
   "ayna-unitesi": {
     title: "Özel ölçü LED’li ayna",
     description:
-      "180×80 cm LED’li ayna 3.500 TL’den başlar. Kemer, yuvarlak ayna ve flütlü dresuar ayrıca fiyatlanır. Zerafet Dekorasyon.",
+      "180×80 cm LED’li ayna 3.500 TL’den başlar. Kemer, yuvarlak ayna ve flütlü dresuar ayrıca fiyatlanır. Zerafet İç Dekorasyon.",
     note: "3.500 TL, 180×80 cm LED’li ayna içindir. Duvar kompozisyonu ve dresuar bu fiyata girmez.",
   },
   "asma-konsol": {
@@ -986,7 +986,7 @@ export function linksForProject(tags: Tag[]) {
   return tagLinks.filter((item) => tags.includes(item.tag));
 }
 
-const updated = "2026-12-07";
+const updated = "2026-12-09";
 
 export function sitemapEntries() {
   const pages: { path: string; priority: string; image?: string; caption?: string }[] = [

@@ -42,7 +42,7 @@ function WallPage() {
       />
       <PageIntro
         kicker="Duvar dekorasyonu"
-        title="Duvar, ölçüye göre kaplanır."
+        title="İstanbul duvar dekorasyonu."
         text="Lambri, mermer görünümlü panel, çubuk LED ve şömineli konsol hazır paket değildir. İstanbul’da duvar ölçülür, çizim onaylanır, üretim atölyede biter."
         crumbs={[{ label: "Ana sayfa", to: "/" }, { label: "Duvar dekorasyonu" }]}
       />

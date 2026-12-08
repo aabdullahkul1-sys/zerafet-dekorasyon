@@ -25,7 +25,7 @@ function ContactPage() {
         <p className="mt-4 text-xs tracking-widest text-brass uppercase">İletişim</p>
         <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Keşif ve teklif</h1>
         <p className="mt-4 text-stone">
-          Zerafet Dekorasyon, özel ölçü duvar sistemleri üretir. 180×80 cm LED’li ayna 3.500 TL’den başlar. TV ünitesi teklifi, ölçü alındıktan sonra hazırlanır.
+          Zerafet İç Dekorasyon, ayna ve özel ölçü TV ünitesi üretir. 180×80 cm LED’li ayna 3.500 TL’den başlar. TV ünitesi teklifi, ölçü alındıktan sonra hazırlanır.
         </p>
         <dl className="mt-8 space-y-4 text-sm">
           <div>

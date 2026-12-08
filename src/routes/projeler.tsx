@@ -9,9 +9,9 @@ export const Route = createFileRoute("/projeler")({
   head: () =>
     pageHead({
       path: "/projeler",
-      title: "TV ünitesi uygulamaları",
+      title: "Televizyon ünite modelleri",
       description:
-        "Zerafet Dekorasyon uygulama arşivi: lambri TV duvarı, mermer panel, ceviz kaplama, ışıklı vitrin, şömineli konsol ve ledli ayna. Hepsi özel ölçü.",
+        "Zerafet İç Dekorasyon. TV ünitesi, ayna ve duvar kaplama modelleri. Hepsi özel ölçü.",
     }),
   component: ProjectsPage,
 });
@@ -30,7 +30,7 @@ function ProjectsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "TV ünitesi uygulamaları",
+          name: "Televizyon ünite modelleri",
           itemListElement: projects.map((project, index) => ({
             "@type": "ListItem",
             position: index + 1,
@@ -41,8 +41,8 @@ function ProjectsPage() {
       />
       <PageIntro
         kicker="Arşiv"
-        title="Uygulamalar"
-        text="Arşivdeki her fotoğraf tamamlanmış bir uygulamadır."
+        title="Televizyon ünite modelleri."
+        text="TV ünitesi, ayna ve duvar kaplama. Fotoğraflar tamamlanmış işlerdir."
         crumbs={[
           { label: "Ana sayfa", to: "/" },
           { label: "Projeler" },

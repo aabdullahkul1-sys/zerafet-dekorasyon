@@ -19,7 +19,7 @@ function ServicesPage() {
   const list = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Zerafet Dekorasyon hizmetleri",
+    name: "Zerafet İç Dekorasyon hizmetleri",
     itemListElement: services.map((service, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -34,7 +34,7 @@ function ServicesPage() {
       <JsonLd data={list} />
       <PageIntro
         kicker="Hizmetler"
-        title="Duvar, tek bir iş olarak ele alınır."
+        title="Özel ölçü TV ünitesi ve duvar kaplama."
         text="TV ünitesi, lambri, aydınlatma, vitrin, şömine ve ayna aynı çizimde birleşebilir. Üretim atölyede yapılır."
         crumbs={[
           { label: "Ana sayfa", to: "/" },

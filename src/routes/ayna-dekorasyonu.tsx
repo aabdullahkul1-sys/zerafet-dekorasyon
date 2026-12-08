@@ -42,7 +42,7 @@ function MirrorPage() {
       />
       <PageIntro
         kicker="Ayna dekorasyonu"
-        title="Ayna ve dresuar, duvara göre."
+        title="İstanbul ayna dekorasyonu."
         text="LED’li ayna, kemer ayna, yuvarlak ayna, flüt kaplama ve dresuar İstanbul’da ölçülerek üretilir. Antre, yatak odası ve salon nişine uygulanır."
         crumbs={[{ label: "Ana sayfa", to: "/" }, { label: "Ayna dekorasyonu" }]}
       />

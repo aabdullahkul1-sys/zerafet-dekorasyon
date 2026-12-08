@@ -66,7 +66,7 @@ function IstanbulPage() {
       />
       <PageIntro
         kicker="İstanbul"
-        title="İlçeye gelinir, şube açılmaz."
+        title="İstanbul’da duvar ve ayna dekorasyonu."
         text="Duvar dekorasyonu, ayna dekorasyonu, TV ünitesi ve dresuar İstanbul’da ölçülerek üretilir. Avrupa yakası ve Anadolu yakası aynı atölyeden çıkar. Randevu, keşif yapılacak adresin ilçesine göre verilir."
         crumbs={[{ label: "Ana sayfa", to: "/" }, { label: "İstanbul" }]}
       />

@@ -28,7 +28,7 @@ function digits(value: string) {
 
 function brief(draft: Draft) {
   return [
-    "Zerafet Dekorasyon keşif talebi",
+    "Zerafet İç Dekorasyon keşif talebi",
     `Ad: ${draft.name}`,
     `Telefon: ${draft.phone}`,
     `Şehir: ${draft.city}`,
