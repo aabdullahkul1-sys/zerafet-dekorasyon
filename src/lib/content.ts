@@ -846,10 +846,6 @@ export const faq = [
     a: "Atölye Sultangazi Habipler’dedir: 2723. Sokak No: 27A. Keşif, İstanbul’un Avrupa ve Anadolu yakasında, işin yapılacağı adreste yapılır. Kadıköy, Üsküdar, Ataşehir, Beşiktaş, Şişli, Bakırköy, Başakşehir ve Beylikdüzü bu bölgededir. Diğer ilçelerde şube yoktur.",
   },
   {
-    q: "Emlak sunumunda montaj da yapıyor musunuz?",
-    a: "Evet. TV ünitesini ölçüye göre üretir, emlak sunumunda montajını da yaparız. Daire sayısı ve ölçü netleşince teklif verilir.",
-  },
-  {
     q: "Duvar dekorasyonu hazır ürün mü?",
     a: "Hayır. Lambri, mermer görünümlü panel, çubuk LED ve şömineli konsol duvarın ölçüsüne göre üretilir.",
   },
@@ -998,7 +994,6 @@ export function sitemapEntries() {
     { path: "/istanbul", priority: "0.9" },
     { path: "/duvar-dekorasyonu", priority: "0.9" },
     { path: "/ayna-dekorasyonu", priority: "0.9" },
-    { path: "/muteahhit-emlak", priority: "0.8" },
     { path: "/hizmetler", priority: "0.9" },
     { path: "/projeler", priority: "0.9" },
     { path: "/atolye", priority: "0.7" },

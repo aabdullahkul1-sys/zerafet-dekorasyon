@@ -133,11 +133,6 @@ export function SiteFooter() {
                 Ayna dekorasyonu
               </Link>
             </li>
-            <li>
-              <Link to="/muteahhit-emlak" className="text-paper">
-                Ayna dükkânı
-              </Link>
-            </li>
           </ul>
         </div>
         <div>
