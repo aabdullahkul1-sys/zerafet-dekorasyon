@@ -223,7 +223,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mermer-somine",
-    title: "Mermer zemin, şömineli konsol",
+    title: "Mermer panel, şömineli konsol",
     excerpt: "Beyaz mermer görünümlü panel, iki yanda krem lambri, ortada elektrikli şömine.",
     image: "/works/mermer-somine.jpg",
     alt: "Beyaz mermer TV duvarı, yanlarda krem lambri, şömineli asma konsol ve dikey aplikler",
@@ -488,7 +488,7 @@ export const projects: Project[] = [
     title: "Kemer ayna, ışıklı daireler",
     excerpt: "Antre duvarı: kemer ayna, iki ışıklı daire ve asma dresuar. Sağda aydınlatmalı dikey çıtalar.",
     image: "/works/ayna-kemer.jpg",
-    alt: "Ledli kemer ayna, iki yuvarlak ışıklı ayna, beyaz asma dresuar ve arkadan aydınlatmalı dikey çıtalar",
+    alt: "LED’li kemer ayna, iki yuvarlak ışıklı ayna, beyaz asma dresuar ve arkadan aydınlatmalı dikey çıtalar",
     tags: ["ayna", "lambri"],
     room: "Antre",
     featured: true,
@@ -799,7 +799,7 @@ export const steps = [
 export const faq = [
   {
     q: "Hazır ölçü ile çalışıyor musunuz?",
-    a: "Hayır. Her duvar yerinde ölçülür. Hazır modül, priz ve ekran ölçüsü denk gelmediğinde boşluk bırakır. Bu boşluk çizimde kapatılır.",
+    a: "Hayır. Her duvar yerinde ölçülür. Hazır modül, priz ve ekran ölçüsüne uymadığında duvarda boşluk bırakır. Bu boşluk çizimde kapatılır.",
   },
   {
     q: "TV ünitesinin fiyatı neden baştan belli değil?",
@@ -823,10 +823,10 @@ export const faq = [
   },
   {
     q: "Asma konsol her duvara olur mu?",
-    a: "Taşıyıcı ya da sağlam dolu duvar gerekir. Alçıpan bölmede konsol ayaklı çözülür ya da arkaya taşıyıcı profil konur. Keşifte duvar cinsi bakılır.",
+    a: "Taşıyıcı ya da sağlam dolu duvar gerekir. Alçıpan bölmede konsol ayaklı yapılır ya da arkaya taşıyıcı profil konur. Keşifte duvar cinsi bakılır.",
   },
   {
-    q: "Ledli TV duvarı ayrı tesisat ister mi?",
+    q: "LED’li TV duvarı ayrı tesisat ister mi?",
     a: "Panelin içinde şerit ve sürücü için pay bırakılır. Priz, TV ile ışığın ayrı açılabilmesi için çizimde iki hat olarak işaretlenir.",
   },
   {
@@ -839,7 +839,7 @@ export const faq = [
   },
   {
     q: "Lambri nemli duvarda durur mu?",
-    a: "Islak hacim değildir. Salon ve antre için üretilir. Duvar nemliyse önce kaynak kurutulur; ıslak yüzeye kaplama yapılmaz.",
+    a: "Bu kaplama ıslak hacim için değildir. Salon ve antre için üretilir. Duvar nemliyse önce kaynak kurutulur; ıslak yüzeye kaplama yapılmaz.",
   },
   {
     q: "İstanbul’da hangi ilçelere geliyorsunuz?",
@@ -969,8 +969,19 @@ export const serviceSeo: Record<
     title: "Asma TV sehpası",
     description:
       "Asma TV sehpası: ayaksız, gizli taşıyıcılı konsol. Göz sayısı duvar boyuna bölünür. Mat lake veya ahşap kaplama.",
-    note: "Alçıpan bölmede konsol ayaklı çözülür. Dolu duvarda taşıyıcı görünmez, yer boş kalır.",
+    note: "Alçıpan bölmede konsol ayaklı yapılır ya da arkaya taşıyıcı profil konur. Dolu duvarda taşıyıcı görünmez, yer boş kalır.",
   },
+};
+
+export const serviceImage: Record<string, string> = {
+  "tv-unitesi": "/works/cubuk-led.jpg",
+  lambri: "/works/krem-cizgi.jpg",
+  "mermer-panel": "/works/mermer-somine.jpg",
+  aydinlatma: "/works/cubuk-led.jpg",
+  vitrin: "/works/cam-vitrin.jpg",
+  somine: "/works/antrasit-somine.jpg",
+  "ayna-unitesi": "/works/ayna-kemer.jpg",
+  "asma-konsol": "/works/krem-yuzer-konsol.jpg",
 };
 
 export const tagLinks: { tag: Tag; to: "/hizmetler/$slug" | "/atolye"; slug?: string; label: string }[] = [
@@ -978,7 +989,7 @@ export const tagLinks: { tag: Tag; to: "/hizmetler/$slug" | "/atolye"; slug?: st
   { tag: "mermer", to: "/hizmetler/$slug", slug: "mermer-panel", label: "Mermer görünümlü panel" },
   { tag: "vitrin", to: "/hizmetler/$slug", slug: "vitrin", label: "Işıklı vitrin" },
   { tag: "somine", to: "/hizmetler/$slug", slug: "somine", label: "Şömineli ünite" },
-  { tag: "ayna", to: "/hizmetler/$slug", slug: "ayna-unitesi", label: "Ledli ayna" },
+  { tag: "ayna", to: "/hizmetler/$slug", slug: "ayna-unitesi", label: "LED’li ayna" },
   { tag: "ahsap", to: "/atolye", label: "Ahşap kaplama" },
 ];
 
@@ -990,7 +1001,7 @@ const updated = "2026-12-09";
 
 export function sitemapEntries() {
   const pages: { path: string; priority: string; image?: string; caption?: string }[] = [
-    { path: "/", priority: "1.0", image: "/works/mermer-somine.jpg", caption: "Mermer görünümlü şömineli TV duvarı" },
+    { path: "/", priority: "1.0", image: "/works/cubuk-led.jpg", caption: "Krem lambri TV duvarı, çubuk LED" },
     { path: "/istanbul", priority: "0.9" },
     { path: "/duvar-dekorasyonu", priority: "0.9" },
     { path: "/ayna-dekorasyonu", priority: "0.9" },
@@ -999,6 +1010,7 @@ export function sitemapEntries() {
     { path: "/projeler", priority: "0.9" },
     { path: "/atolye", priority: "0.7" },
     { path: "/iletisim", priority: "0.6" },
+    { path: "/kvkk", priority: "0.3" },
     ...services.map((item) => ({ path: `/hizmetler/${item.slug}`, priority: "0.8" })),
     ...projects.map((item) => ({
       path: `/projeler/${item.slug}`,

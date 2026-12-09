@@ -1,9 +1,13 @@
 import { contact, site } from "@/lib/site";
 
-export function pageHead(opts: { title: string; description: string; path: string }) {
+export function pageHead(opts: { title: string; description: string; path: string; image?: string }) {
   const title = opts.path === "/" ? opts.title : `${opts.title} · ${site.name}`;
   const canonical = `${site.url}${opts.path}`;
-  const image = `${site.url}/share.jpg`;
+  const image = opts.image
+    ? opts.image.startsWith("http")
+      ? opts.image
+      : `${site.url}${opts.image}`
+    : `${site.url}/share.jpg`;
   return {
     meta: [
       { title },

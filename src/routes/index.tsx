@@ -2,20 +2,35 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { faq, featuredProjects, projectBySlug, serviceSeo, services, steps } from "@/lib/content";
 import { JsonLd, faqJson, organizationJson, pageHead } from "@/lib/seo";
 import { contact, mirrorPrice, site, whatsappHref } from "@/lib/site";
+import { WorkImage } from "@/components/site/work-image";
+import { cardFit, cardFrame } from "@/lib/work-meta";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    pageHead({
+  head: () => {
+    const base = pageHead({
       path: "/",
       title: `${site.name} — ${site.tagline}`,
       description: site.description,
-    }),
+    });
+    return {
+      ...base,
+      links: [
+        {
+          rel: "preload",
+          as: "image",
+          href: "/works/opt/cubuk-led-1600.avif",
+          type: "image/avif",
+        },
+        ...base.links,
+      ],
+    };
+  },
   component: Home,
 });
 
 function Home() {
-  const lead = featuredProjects[0];
-  const rest = featuredProjects.slice(1, 5);
+  const lead = projectBySlug("cubuk-led") ?? featuredProjects[0];
+  const rest = featuredProjects.filter((item) => item.slug !== lead.slug).slice(0, 4);
   const json = {
     ...organizationJson(lead.image),
     makesOffer: services.map((item) => ({
@@ -32,12 +47,12 @@ function Home() {
     <main id="icerik">
       <JsonLd data={json} />
       <JsonLd data={faqJson(faq)} />
-      <section className="grid lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
-        <div className="order-2 flex flex-col justify-between gap-10 px-5 py-10 sm:px-8 lg:order-1 lg:px-12 lg:py-14">
+      <section className="grid lg:grid-cols-2">
+        <div className="order-2 flex flex-col justify-center gap-8 px-5 py-10 sm:px-8 lg:order-1 lg:px-12 lg:py-14">
           <div>
             <p className="text-xs tracking-widest text-brass uppercase">Zerafet İç Dekorasyon</p>
             <h1 className="mt-4 max-w-xl font-display text-4xl text-ink sm:text-6xl">
-              Ayna dükkânı ve TV ünitesi.
+              Özel ölçü ayna ve TV ünitesi.
             </h1>
             <p className="mt-5 max-w-md text-stone">
               LED’li ayna, TV duvarı, lambri ve dresuar. Ölçü yerinde alınır, üretim atölyede biter, montaj evde yapılır.
@@ -52,8 +67,14 @@ function Home() {
             </Link>
           </div>
         </div>
-        <div className="order-1 relative min-h-80 lg:order-2 lg:min-h-full">
-          <img src={lead.image} alt={lead.alt} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="order-1 relative min-h-80 lg:order-2">
+          <WorkImage
+            src={lead.image}
+            alt={lead.alt}
+            priority
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
           <p className="absolute bottom-4 left-4 bg-paper px-3 py-2 text-xs text-ink">{lead.title}</p>
         </div>
       </section>
@@ -101,7 +122,9 @@ function Home() {
               if (!project) return null;
               return (
                 <Link key={slug} to="/projeler/$slug" params={{ slug }} className="block">
-                  <img src={project.image} alt={project.alt} className="aspect-[3/4] w-full object-cover" />
+                  <div className={cardFrame(project.image)}>
+                    <WorkImage src={project.image} alt={project.alt} className={cardFit(project.image)} sizes="(min-width: 1024px) 20vw, 50vw" />
+                  </div>
                   <p className="mt-2 text-sm text-paper">{project.title}</p>
                 </Link>
               );
@@ -112,16 +135,40 @@ function Home() {
 
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-        <p className="text-xs tracking-widest text-brass uppercase">Panel renkleri</p>
-        <h2 className="mt-3 font-display text-4xl text-ink">Dokuz standart renk</h2>
-        <p className="mt-4 max-w-xl text-stone">
-          Flüt ve düz panelde kullanılan kartela. Andezit, kaya gri, su yeşili, Anadolu cevizi, teak, çöl kumu, ıslak kum, Sahra krem ve beyaz.
-        </p>
-        <img
-          src="/works/renk-kartela.jpg"
-          alt="Panel renk kartelası: Andezit, kaya gri, su yeşili, Anadolu cevizi, teak, çöl kumu, ıslak kum, Sahra krem ve beyaz"
-          className="mt-8 w-full max-w-3xl border border-line"
-        />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs tracking-widest text-brass uppercase">Panel renkleri</p>
+          <h2 className="mt-3 font-display text-4xl text-ink">Dokuz standart renk</h2>
+          <p className="mt-4 text-stone">
+            Flüt ve düz panelde kullanılan kartela. Andezit, Kaya Gri, Su Yeşili, Anadolu Cevizi, Teak, Çöl Kumu, Islak Kum, Sahra Krem ve Beyaz.
+          </p>
+          <img
+            src="/works/renk-kartela.jpg"
+            alt="Panel renk kartelası: Andezit, Kaya Gri, Su Yeşili, Anadolu Cevizi, Teak, Çöl Kumu, Islak Kum, Sahra Krem ve Beyaz"
+            className="mx-auto mt-8 w-full border border-line"
+          />
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-16 lg:grid-cols-2 sm:py-20">
+          <div className="border border-line bg-foam px-6 py-10">
+            <p className="text-xs tracking-widest text-brass uppercase">Önce</p>
+            <h2 className="mt-3 font-display text-4xl text-ink">Boş duvar</h2>
+            <p className="mt-4 text-stone">
+              Keşifte duvar boştur. Priz, tavan yüksekliği ve ekran ölçüsü yerinde alınır. İş bitmeden önce fotoğrafı çekilmez.
+            </p>
+          </div>
+          <div>
+            <p className="text-xs tracking-widest text-brass uppercase">Sonra</p>
+            <h2 className="mt-3 font-display text-3xl text-ink">{lead.title}</h2>
+            <WorkImage
+              src={lead.image}
+              alt={lead.alt}
+              className="mt-4 aspect-[4/3] w-full object-cover"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+          </div>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
@@ -134,12 +181,11 @@ function Home() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {rest.map((project) => (
             <Link key={project.slug} to="/projeler/$slug" params={{ slug: project.slug }} className="group block">
-              <div className="aspect-[4/3] overflow-hidden bg-panel">
-                <img
+              <div className={cardFrame(project.image)}>
+                <WorkImage
                   src={project.image}
                   alt={project.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                  className={`${cardFit(project.image)} transition duration-300 group-hover:scale-[1.02]`}
                 />
               </div>
               <p className="mt-3 text-xs tracking-widest text-stone uppercase">{project.room}</p>
@@ -206,6 +252,28 @@ function Home() {
             <Link to="/montaj" className="border border-line px-5 py-3 text-sm text-ink">
               Montaj işlemleri
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-3xl px-5 py-16 sm:py-20">
+          <h2 className="font-display text-4xl text-ink">Atölyeden not</h2>
+          <p className="mt-4 text-stone">
+            Müşteri adıyla yorum yazılmaz. Yapılan işin fotoğrafı proje sayfasındadır. Keşif ve fiyat için atölyeyi arayın ya da WhatsApp’tan yazın.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={whatsappHref()} className="bg-ink px-5 py-3 text-sm text-paper">
+              WhatsApp
+            </a>
+            <a href={`tel:${contact.phoneTel}`} className="border border-line px-5 py-3 text-sm text-ink">
+              {contact.phoneDisplay}
+            </a>
+            {contact.instagram ? (
+              <a href={contact.instagram} target="_blank" rel="noreferrer" className="border border-line px-5 py-3 text-sm text-ink">
+                Instagram
+              </a>
+            ) : null}
           </div>
         </div>
       </section>

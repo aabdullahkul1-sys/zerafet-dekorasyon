@@ -138,6 +138,11 @@ export function SiteFooter() {
                 Montaj işlemleri
               </Link>
             </li>
+            <li>
+              <Link to="/kvkk" className="text-paper">
+                KVKK
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
@@ -197,6 +202,8 @@ export function SiteFooter() {
 export function NotFoundPage() {
   return (
     <main id="icerik" className="mx-auto flex min-h-[70vh] max-w-3xl flex-col justify-center px-5 py-24">
+      <title>{`Sayfa bulunamadı · ${site.name}`}</title>
+      <meta name="robots" content="noindex, follow" />
       <p className="text-sm text-brass">404</p>
       <h1 className="mt-3 font-display text-5xl text-ink">Bu sayfa yok.</h1>
       <p className="mt-4 max-w-md text-stone">Aradığınız iş ya da hizmet taşınmış olabilir. Projelere dönün.</p>
@@ -210,7 +217,7 @@ export function NotFoundPage() {
 export function Crumbs({
   items,
 }: {
-  items: { label: string; to?: "/" | "/projeler" | "/hizmetler" | "/atolye" | "/iletisim" | "/istanbul" | "/duvar-dekorasyonu" | "/ayna-dekorasyonu" | "/montaj" }[];
+  items: { label: string; to?: "/" | "/projeler" | "/hizmetler" | "/atolye" | "/iletisim" | "/istanbul" | "/duvar-dekorasyonu" | "/ayna-dekorasyonu" | "/montaj" | "/kvkk" }[];
 }) {
   return (
     <nav aria-label="Sayfa yolu">
@@ -241,7 +248,7 @@ export function PageIntro({
   kicker: string;
   title: string;
   text: string;
-  crumbs?: { label: string; to?: "/" | "/projeler" | "/hizmetler" | "/atolye" | "/iletisim" | "/istanbul" | "/duvar-dekorasyonu" | "/ayna-dekorasyonu" | "/montaj" }[];
+  crumbs?: { label: string; to?: "/" | "/projeler" | "/hizmetler" | "/atolye" | "/iletisim" | "/istanbul" | "/duvar-dekorasyonu" | "/ayna-dekorasyonu" | "/montaj" | "/kvkk" }[];
 }) {
   return (
     <header className="border-b border-line">

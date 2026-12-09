@@ -27,7 +27,7 @@ function MontajPage() {
       <PageIntro
         kicker="Montaj"
         title="Montaj işlemleri."
-        text="Üretim atölyede biter. TV ünitesi, ayna ve duvar kaplama adreste monte edilir. Keşif Habipler’den çıkar, montaj işin yapılacağı adreste yapılır."
+        text="Üretim atölyede biter. TV ünitesi, ayna ve duvar kaplama adreste monte edilir. Keşif için Habipler’deki atölyeden çıkılır, montaj işin yapılacağı adreste yapılır."
         crumbs={[{ label: "Ana sayfa", to: "/" }, { label: "Montaj işlemleri" }]}
       />
       <ul className="mx-auto grid max-w-6xl gap-6 px-5 py-14 sm:grid-cols-2">

@@ -3,6 +3,8 @@ import { linksForProject, projectBySlug, relatedProjects } from "@/lib/content";
 import { JsonLd, breadcrumbJson, pageHead } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { Crumbs } from "@/components/site/shell";
+import { WorkImage } from "@/components/site/work-image";
+import { cardFit, cardFrame } from "@/lib/work-meta";
 
 export const Route = createFileRoute("/projeler/$slug")({
   loader: ({ params }) => {
@@ -19,6 +21,7 @@ export const Route = createFileRoute("/projeler/$slug")({
       path: `/projeler/${project?.slug ?? ""}`,
       title: project ? `${project.title} — ${project.room}` : "Proje",
       description,
+      image: project?.image,
     });
   },
   component: ProjectPage,
@@ -64,7 +67,15 @@ function ProjectPage() {
           <p className="mt-4 max-w-2xl text-stone">{project.excerpt}</p>
         </header>
         <figure className="mx-auto mt-8 max-w-6xl px-5">
-          <img src={project.image} alt={project.alt} className="max-h-[80vh] w-full object-cover" />
+          <div className="bg-panel">
+            <WorkImage
+              src={project.image}
+              alt={project.alt}
+              priority
+              sizes="(min-width: 1152px) 1152px, 100vw"
+              className="mx-auto max-h-[80vh] w-full object-contain"
+            />
+          </div>
           <figcaption className="mt-3 text-sm text-stone">
             {project.room}. {project.alt}
           </figcaption>
@@ -111,7 +122,9 @@ function ProjectPage() {
               {related.map((item) => (
                 <li key={item.slug}>
                   <Link to="/projeler/$slug" params={{ slug: item.slug }}>
-                    <img src={item.image} alt={item.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                    <div className={cardFrame(item.image)}>
+                      <WorkImage src={item.image} alt={item.alt} className={cardFit(item.image)} />
+                    </div>
                     <h3 className="mt-2 font-display text-xl text-ink">{item.title}</h3>
                   </Link>
                 </li>

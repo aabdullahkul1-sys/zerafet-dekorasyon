@@ -75,6 +75,13 @@ function ContactPage() {
             </div>
           ) : null}
         </dl>
+        <iframe
+          title="Atölye haritası, Habipler Mahallesi 2723. Sokak No 27A Sultangazi"
+          src="https://maps.google.com/maps?q=Habipler+Mahallesi+2723.+Sokak+No+27A+Sultangazi+Istanbul&z=16&output=embed"
+          className="mt-6 aspect-[4/3] w-full border border-line"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </div>
       <QuoteForm />
       </div>

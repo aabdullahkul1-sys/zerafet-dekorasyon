@@ -1,8 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { projectsForTag, serviceBySlug, serviceSeo, services } from "@/lib/content";
+import { projectsForTag, serviceBySlug, serviceImage, serviceSeo, services } from "@/lib/content";
 import { JsonLd, breadcrumbJson, pageHead } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { Crumbs } from "@/components/site/shell";
+import { WorkImage } from "@/components/site/work-image";
+import { cardFit, cardFrame } from "@/lib/work-meta";
 
 export const Route = createFileRoute("/hizmetler/$slug")({
   loader: ({ params }) => {
@@ -16,6 +18,7 @@ export const Route = createFileRoute("/hizmetler/$slug")({
       path: `/hizmetler/${loaderData?.service.slug ?? ""}`,
       title: loaderData?.seo?.title ?? loaderData?.service.title ?? "Hizmet",
       description: loaderData?.seo?.description ?? loaderData?.service.lead ?? site.description,
+      image: serviceImage[loaderData?.service.slug ?? ""],
     }),
   component: ServicePage,
 });
@@ -65,6 +68,17 @@ function ServicePage() {
           ]}
         />
         <h1 className="mt-4 max-w-3xl font-display text-4xl text-ink sm:text-6xl">{seo?.title ?? service.title}</h1>
+        {serviceImage[service.slug] ? (
+          <div className={`mt-8 max-w-xl ${cardFrame(serviceImage[service.slug])}`}>
+            <WorkImage
+              src={serviceImage[service.slug]}
+              alt={seo?.title ?? service.title}
+              priority
+              sizes="(min-width: 768px) 36rem, 100vw"
+              className={cardFit(serviceImage[service.slug])}
+            />
+          </div>
+        ) : null}
         <p className="mt-5 max-w-2xl text-lg text-stone">{service.lead}</p>
         <div className="mt-8 max-w-2xl space-y-4 text-stone">
           {service.body.map((paragraph) => (
@@ -91,7 +105,9 @@ function ServicePage() {
               {related.map((item) => (
                 <li key={item.slug}>
                   <Link to="/projeler/$slug" params={{ slug: item.slug }}>
-                    <img src={item.image} alt={item.alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                    <div className={cardFrame(item.image)}>
+                      <WorkImage src={item.image} alt={item.alt} className={cardFit(item.image)} />
+                    </div>
                     <h3 className="mt-2 font-display text-xl text-ink">{item.title}</h3>
                   </Link>
                 </li>

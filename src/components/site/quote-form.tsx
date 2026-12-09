@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import { contact } from "@/lib/site";
 
 const widths = ["2 metreden dar", "2–3 metre", "3–4 metre", "4 metreden geniş", "Henüz ölçmedim"];
@@ -139,6 +140,12 @@ export function QuoteForm() {
           </Field>
         </div>
       </div>
+      <p className="mt-4 text-xs text-stone">
+        Ad, telefon, ilçe ve not yalnızca keşif dönüşü için kullanılır.{" "}
+        <Link to="/kvkk" className="text-ink underline">
+          KVKK aydınlatma
+        </Link>
+      </p>
       <button type="submit" className="mt-6 bg-ink px-5 py-3 text-sm text-paper">
         Talebi gönder
       </button>

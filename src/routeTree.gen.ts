@@ -17,11 +17,14 @@ import { Route as DuvarDekorasyonuRouteImport } from './routes/duvar-dekorasyonu
 import { Route as HizmetlerRouteImport } from './routes/hizmetler'
 import { Route as IletisimRouteImport } from './routes/iletisim'
 import { Route as IstanbulRouteImport } from './routes/istanbul'
+import { Route as KvkkRouteImport } from './routes/kvkk'
 import { Route as MontajRouteImport } from './routes/montaj'
 import { Route as MuteahhitEmlakRouteImport } from './routes/muteahhit-emlak'
 import { Route as ProjelerRouteImport } from './routes/projeler'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as HizmetlerIndexRouteImport } from './routes/hizmetler.index'
 import { Route as HizmetlerSlugRouteImport } from './routes/hizmetler.$slug'
+import { Route as ProjelerIndexRouteImport } from './routes/projeler.index'
 import { Route as ProjelerSlugRouteImport } from './routes/projeler.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -64,6 +67,11 @@ const IstanbulRoute = IstanbulRouteImport.update({
   path: '/istanbul',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KvkkRoute = KvkkRouteImport.update({
+  id: '/kvkk',
+  path: '/kvkk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MontajRoute = MontajRouteImport.update({
   id: '/montaj',
   path: '/montaj',
@@ -84,10 +92,20 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HizmetlerIndexRoute = HizmetlerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => HizmetlerRoute,
+} as any)
 const HizmetlerSlugRoute = HizmetlerSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => HizmetlerRoute,
+} as any)
+const ProjelerIndexRoute = ProjelerIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProjelerRoute,
 } as any)
 const ProjelerSlugRoute = ProjelerSlugRouteImport.update({
   id: '/$slug',
@@ -104,12 +122,15 @@ export interface FileRoutesByFullPath {
   '/hizmetler': typeof HizmetlerRouteWithChildren
   '/iletisim': typeof IletisimRoute
   '/istanbul': typeof IstanbulRoute
+  '/kvkk': typeof KvkkRoute
   '/montaj': typeof MontajRoute
   '/muteahhit-emlak': typeof MuteahhitEmlakRoute
   '/projeler': typeof ProjelerRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/hizmetler/$slug': typeof HizmetlerSlugRoute
   '/projeler/$slug': typeof ProjelerSlugRoute
+  '/hizmetler/': typeof HizmetlerIndexRoute
+  '/projeler/': typeof ProjelerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -117,15 +138,16 @@ export interface FileRoutesByTo {
   '/atolye': typeof AtolyeRoute
   '/ayna-dekorasyonu': typeof AynaDekorasyonuRoute
   '/duvar-dekorasyonu': typeof DuvarDekorasyonuRoute
-  '/hizmetler': typeof HizmetlerRouteWithChildren
   '/iletisim': typeof IletisimRoute
   '/istanbul': typeof IstanbulRoute
+  '/kvkk': typeof KvkkRoute
   '/montaj': typeof MontajRoute
   '/muteahhit-emlak': typeof MuteahhitEmlakRoute
-  '/projeler': typeof ProjelerRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/hizmetler/$slug': typeof HizmetlerSlugRoute
   '/projeler/$slug': typeof ProjelerSlugRoute
+  '/hizmetler': typeof HizmetlerIndexRoute
+  '/projeler': typeof ProjelerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -137,12 +159,15 @@ export interface FileRoutesById {
   '/hizmetler': typeof HizmetlerRouteWithChildren
   '/iletisim': typeof IletisimRoute
   '/istanbul': typeof IstanbulRoute
+  '/kvkk': typeof KvkkRoute
   '/montaj': typeof MontajRoute
   '/muteahhit-emlak': typeof MuteahhitEmlakRoute
   '/projeler': typeof ProjelerRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/hizmetler/$slug': typeof HizmetlerSlugRoute
   '/projeler/$slug': typeof ProjelerSlugRoute
+  '/hizmetler/': typeof HizmetlerIndexRoute
+  '/projeler/': typeof ProjelerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -155,12 +180,15 @@ export interface FileRouteTypes {
     | '/hizmetler'
     | '/iletisim'
     | '/istanbul'
+    | '/kvkk'
     | '/montaj'
     | '/muteahhit-emlak'
     | '/projeler'
     | '/sitemap.xml'
     | '/hizmetler/$slug'
     | '/projeler/$slug'
+    | '/hizmetler/'
+    | '/projeler/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -168,15 +196,16 @@ export interface FileRouteTypes {
     | '/atolye'
     | '/ayna-dekorasyonu'
     | '/duvar-dekorasyonu'
-    | '/hizmetler'
     | '/iletisim'
     | '/istanbul'
+    | '/kvkk'
     | '/montaj'
     | '/muteahhit-emlak'
-    | '/projeler'
     | '/sitemap.xml'
     | '/hizmetler/$slug'
     | '/projeler/$slug'
+    | '/hizmetler'
+    | '/projeler'
   id:
     | '__root__'
     | '/'
@@ -187,12 +216,15 @@ export interface FileRouteTypes {
     | '/hizmetler'
     | '/iletisim'
     | '/istanbul'
+    | '/kvkk'
     | '/montaj'
     | '/muteahhit-emlak'
     | '/projeler'
     | '/sitemap.xml'
     | '/hizmetler/$slug'
     | '/projeler/$slug'
+    | '/hizmetler/'
+    | '/projeler/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -204,6 +236,7 @@ export interface RootRouteChildren {
   HizmetlerRoute: typeof HizmetlerRouteWithChildren
   IletisimRoute: typeof IletisimRoute
   IstanbulRoute: typeof IstanbulRoute
+  KvkkRoute: typeof KvkkRoute
   MontajRoute: typeof MontajRoute
   MuteahhitEmlakRoute: typeof MuteahhitEmlakRoute
   ProjelerRoute: typeof ProjelerRouteWithChildren
@@ -268,6 +301,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IstanbulRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kvkk': {
+      id: '/kvkk'
+      path: '/kvkk'
+      fullPath: '/kvkk'
+      preLoaderRoute: typeof KvkkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/montaj': {
       id: '/montaj'
       path: '/montaj'
@@ -296,12 +336,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hizmetler/': {
+      id: '/hizmetler/'
+      path: '/'
+      fullPath: '/hizmetler/'
+      preLoaderRoute: typeof HizmetlerIndexRouteImport
+      parentRoute: typeof HizmetlerRoute
+    }
     '/hizmetler/$slug': {
       id: '/hizmetler/$slug'
       path: '/$slug'
       fullPath: '/hizmetler/$slug'
       preLoaderRoute: typeof HizmetlerSlugRouteImport
       parentRoute: typeof HizmetlerRoute
+    }
+    '/projeler/': {
+      id: '/projeler/'
+      path: '/'
+      fullPath: '/projeler/'
+      preLoaderRoute: typeof ProjelerIndexRouteImport
+      parentRoute: typeof ProjelerRoute
     }
     '/projeler/$slug': {
       id: '/projeler/$slug'
@@ -315,10 +369,12 @@ declare module '@tanstack/react-router' {
 
 interface HizmetlerRouteChildren {
   HizmetlerSlugRoute: typeof HizmetlerSlugRoute
+  HizmetlerIndexRoute: typeof HizmetlerIndexRoute
 }
 
 const HizmetlerRouteChildren: HizmetlerRouteChildren = {
   HizmetlerSlugRoute: HizmetlerSlugRoute,
+  HizmetlerIndexRoute: HizmetlerIndexRoute,
 }
 
 const HizmetlerRouteWithChildren = HizmetlerRoute._addFileChildren(
@@ -327,10 +383,12 @@ const HizmetlerRouteWithChildren = HizmetlerRoute._addFileChildren(
 
 interface ProjelerRouteChildren {
   ProjelerSlugRoute: typeof ProjelerSlugRoute
+  ProjelerIndexRoute: typeof ProjelerIndexRoute
 }
 
 const ProjelerRouteChildren: ProjelerRouteChildren = {
   ProjelerSlugRoute: ProjelerSlugRoute,
+  ProjelerIndexRoute: ProjelerIndexRoute,
 }
 
 const ProjelerRouteWithChildren = ProjelerRoute._addFileChildren(
@@ -346,6 +404,7 @@ const rootRouteChildren: RootRouteChildren = {
   HizmetlerRoute: HizmetlerRouteWithChildren,
   IletisimRoute: IletisimRoute,
   IstanbulRoute: IstanbulRoute,
+  KvkkRoute: KvkkRoute,
   MontajRoute: MontajRoute,
   MuteahhitEmlakRoute: MuteahhitEmlakRoute,
   ProjelerRoute: ProjelerRouteWithChildren,
