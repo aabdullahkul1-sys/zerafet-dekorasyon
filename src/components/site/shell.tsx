@@ -29,7 +29,7 @@ export function SiteHeader() {
       </a>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <Link to="/" className="flex items-center gap-3">
-          <span className="h-8 w-px bg-brass" aria-hidden="true" />
+          <img src="/logo.png" alt="" width="44" height="44" className="h-11 w-11" />
           <span className="leading-tight">
             <span className="block font-display text-xl text-ink">Zerafet</span>
             <span className="block text-xs tracking-widest text-stone uppercase">İç dekorasyon</span>

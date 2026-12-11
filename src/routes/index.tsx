@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { faq, featuredProjects, projectBySlug, serviceSeo, services, steps } from "@/lib/content";
+import { faq, projectBySlug, projects, serviceSeo, services, steps } from "@/lib/content";
 import { JsonLd, faqJson, organizationJson, pageHead } from "@/lib/seo";
 import { contact, mirrorPrice, site, whatsappHref } from "@/lib/site";
 import { WorkImage } from "@/components/site/work-image";
-import { cardFit, cardFrame } from "@/lib/work-meta";
 
 export const Route = createFileRoute("/")({
   head: () => {
@@ -12,13 +11,14 @@ export const Route = createFileRoute("/")({
       title: `${site.name} — ${site.tagline}`,
       description: site.description,
     });
+    const stem = projects[0].image.replace(/^\/works\//, "").replace(/\.(jpe?g|png)$/i, "");
     return {
       ...base,
       links: [
         {
           rel: "preload",
           as: "image",
-          href: "/works/opt/cubuk-led-1600.avif",
+          href: `/works/opt/${stem}-800.avif`,
           type: "image/avif",
         },
         ...base.links,
@@ -29,8 +29,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const lead = projectBySlug("cubuk-led") ?? featuredProjects[0];
-  const rest = featuredProjects.filter((item) => item.slug !== lead.slug).slice(0, 4);
+  const lead = projectBySlug("cubuk-led") ?? projects[0];
   const json = {
     ...organizationJson(lead.image),
     makesOffer: services.map((item) => ({
@@ -47,35 +46,25 @@ function Home() {
     <main id="icerik">
       <JsonLd data={json} />
       <JsonLd data={faqJson(faq)} />
-      <section className="grid lg:grid-cols-2">
-        <div className="order-2 flex flex-col justify-center gap-8 px-5 py-10 sm:px-8 lg:order-1 lg:px-12 lg:py-14">
-          <div>
-            <p className="text-xs tracking-widest text-brass uppercase">Zerafet İç Dekorasyon</p>
-            <h1 className="mt-4 max-w-xl font-display text-4xl text-ink sm:text-6xl">
-              Özel ölçü ayna ve TV ünitesi.
-            </h1>
-            <p className="mt-5 max-w-md text-stone">
-              LED’li ayna, TV duvarı, lambri ve dresuar. Ölçü yerinde alınır, üretim atölyede biter, montaj evde yapılır.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/projeler" className="bg-ink px-5 py-3 text-sm text-paper">
-              Projeleri gör
+      <section>
+        <h1 className="sr-only">Özel ölçü ayna ve TV ünitesi.</h1>
+        <div className="columns-2 gap-1 sm:columns-3 lg:columns-4">
+          {projects.map((project, index) => (
+            <Link
+              key={project.slug}
+              to="/projeler/$slug"
+              params={{ slug: project.slug }}
+              className="mb-1 block break-inside-avoid"
+            >
+              <WorkImage
+                src={project.image}
+                alt={project.alt}
+                priority={index < 4}
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="w-full"
+              />
             </Link>
-            <Link to="/iletisim" className="border border-line px-5 py-3 text-sm text-ink">
-              Keşif talep et
-            </Link>
-          </div>
-        </div>
-        <div className="order-1 relative min-h-80 lg:order-2">
-          <WorkImage
-            src={lead.image}
-            alt={lead.alt}
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <p className="absolute bottom-4 left-4 bg-paper px-3 py-2 text-xs text-ink">{lead.title}</p>
+          ))}
         </div>
       </section>
 
@@ -122,9 +111,7 @@ function Home() {
               if (!project) return null;
               return (
                 <Link key={slug} to="/projeler/$slug" params={{ slug }} className="block">
-                  <div className={cardFrame(project.image)}>
-                    <WorkImage src={project.image} alt={project.alt} className={cardFit(project.image)} sizes="(min-width: 1024px) 20vw, 50vw" />
-                  </div>
+                    <WorkImage src={project.image} alt={project.alt} className="aspect-[3/4] w-full object-contain" sizes="(min-width: 1024px) 20vw, 50vw" />
                   <p className="mt-2 text-sm text-paper">{project.title}</p>
                 </Link>
               );
@@ -168,30 +155,6 @@ function Home() {
               sizes="(min-width: 1024px) 50vw, 100vw"
             />
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="font-display text-4xl text-ink">Seçilen uygulamalar</h2>
-          <Link to="/projeler" className="text-sm text-brass">
-            Tümü
-          </Link>
-        </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {rest.map((project) => (
-            <Link key={project.slug} to="/projeler/$slug" params={{ slug: project.slug }} className="group block">
-              <div className={cardFrame(project.image)}>
-                <WorkImage
-                  src={project.image}
-                  alt={project.alt}
-                  className={`${cardFit(project.image)} transition duration-300 group-hover:scale-[1.02]`}
-                />
-              </div>
-              <p className="mt-3 text-xs tracking-widest text-stone uppercase">{project.room}</p>
-              <h3 className="font-display text-2xl text-ink">{project.title}</h3>
-            </Link>
-          ))}
         </div>
       </section>
 
