@@ -42,9 +42,30 @@
   }
 }
 
+.gallery-flow {
+  animation: gallery-flow 70s linear infinite;
+}
+
+.gallery-flow:hover {
+  animation-play-state: paused;
+}
+
+@keyframes gallery-flow {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .gallery-flow {
+    animation: none !important;
   }
 
   *,
