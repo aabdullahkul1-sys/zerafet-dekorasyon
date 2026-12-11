@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
       title: `${site.name} — ${site.tagline}`,
       description: site.description,
     });
-    const stem = "cubuk-led";
+    const stem = projects[0].image.replace(/^\/works\//, "").replace(/\.(jpe?g|png)$/i, "");
     return {
       ...base,
       links: [
@@ -32,7 +32,8 @@ export const Route = createFileRoute("/")({
 function Home() {
   const lead = projectBySlug("cubuk-led") ?? featuredProjects[0];
   const rest = featuredProjects.filter((item) => item.slug !== lead.slug).slice(0, 4);
-  const reel = [...projects, ...projects];
+  const shift = Math.floor(projects.length / 2);
+  const opposite = [...projects.slice(shift), ...projects.slice(0, shift)];
   const json = {
     ...organizationJson(lead.image),
     makesOffer: services.map((item) => ({
@@ -49,41 +50,19 @@ function Home() {
     <main id="icerik">
       <JsonLd data={json} />
       <JsonLd data={faqJson(faq)} />
-      <section aria-label="İş galerisi" className="overflow-hidden border-b border-line bg-ink">
-        <div className="gallery-flow flex w-max gap-1 py-1">
-          {reel.map((project, index) => (
-            <Link
-              key={`${project.slug}-${index}`}
-              to="/projeler/$slug"
-              params={{ slug: project.slug }}
-              className="block shrink-0"
-              tabIndex={index >= projects.length ? -1 : 0}
-              aria-hidden={index >= projects.length ? true : undefined}
-            >
-              <WorkImage
-                src={project.image}
-                alt={index >= projects.length ? "" : project.alt}
-                priority={index < 5}
-                sizes="280px"
-                className="h-36 w-auto max-w-none sm:h-52"
-              />
-            </Link>
-          ))}
-        </div>
+      <section aria-label="İş galerisi" className="overflow-hidden bg-ink">
+        <GalleryRow items={projects} />
+        <GalleryRow items={opposite} reverse />
       </section>
 
-      <section className="grid lg:grid-cols-2">
-        <div className="order-2 flex flex-col justify-center gap-8 px-5 py-10 sm:px-8 lg:order-1 lg:px-12 lg:py-14">
-          <div>
-            <p className="text-xs tracking-widest text-brass uppercase">Zerafet İç Dekorasyon</p>
-            <h1 className="mt-4 max-w-xl font-display text-4xl text-ink sm:text-6xl">
-              Özel ölçü ayna ve TV ünitesi.
-            </h1>
-            <p className="mt-5 max-w-md text-stone">
-              LED’li ayna, TV duvarı, lambri ve dresuar. Ölçü yerinde alınır, üretim atölyede biter, montaj evde yapılır.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
+      <section className="border-b border-line">
+        <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+          <p className="text-xs tracking-widest text-brass uppercase">Zerafet İç Dekorasyon</p>
+          <h1 className="mt-3 max-w-xl font-display text-4xl text-ink sm:text-6xl">Özel ölçü ayna ve TV ünitesi.</h1>
+          <p className="mt-4 max-w-md text-stone">
+            LED’li ayna, TV duvarı, lambri ve dresuar. Ölçü yerinde alınır, üretim atölyede biter, montaj evde yapılır.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/projeler" className="bg-ink px-5 py-3 text-sm text-paper">
               Projeleri gör
             </Link>
@@ -91,16 +70,6 @@ function Home() {
               Keşif talep et
             </Link>
           </div>
-        </div>
-        <div className="order-1 relative min-h-80 lg:order-2">
-          <WorkImage
-            src={lead.image}
-            alt={lead.alt}
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <p className="absolute bottom-4 left-4 bg-paper px-3 py-2 text-xs text-ink">{lead.title}</p>
         </div>
       </section>
 
@@ -320,5 +289,31 @@ function Home() {
         </div>
       </section>
     </main>
+  );
+}
+
+function GalleryRow({ items, reverse = false }: { items: typeof projects; reverse?: boolean }) {
+  const reel = [...items, ...items];
+  return (
+    <div className={`flex w-max gap-1 py-0.5 ${reverse ? "gallery-flow-reverse" : "gallery-flow"}`}>
+      {reel.map((project, index) => (
+        <Link
+          key={`${reverse ? "ters" : "duz"}-${project.slug}-${index}`}
+          to="/projeler/$slug"
+          params={{ slug: project.slug }}
+          className="block shrink-0"
+          tabIndex={index >= items.length ? -1 : 0}
+          aria-hidden={index >= items.length ? true : undefined}
+        >
+          <WorkImage
+            src={project.image}
+            alt={index >= items.length ? "" : project.alt}
+            priority={!reverse && index < 4}
+            sizes="240px"
+            className="h-32 w-auto max-w-none sm:h-44"
+          />
+        </Link>
+      ))}
+    </div>
   );
 }

@@ -43,10 +43,15 @@
 }
 
 .gallery-flow {
-  animation: gallery-flow 70s linear infinite;
+  animation: gallery-flow 64s linear infinite;
 }
 
-.gallery-flow:hover {
+.gallery-flow-reverse {
+  animation: gallery-flow-reverse 78s linear infinite;
+}
+
+.gallery-flow:hover,
+.gallery-flow-reverse:hover {
   animation-play-state: paused;
 }
 
@@ -59,12 +64,22 @@
   }
 }
 
+@keyframes gallery-flow-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .gallery-flow {
+  .gallery-flow,
+  .gallery-flow-reverse {
     animation: none !important;
   }
 
